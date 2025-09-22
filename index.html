@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMI Calculator</title>
+  <style>
+  body {
+  font-family: Arial, sans-serif;
+  background-image: url('https://img.freepik.com/premium-photo/wooden-block-displaying-bmi-measuring-tapehttps://c8.alamy.com/comp/EM2YAP/acronym-bmi-body-mass-index-conceptual-image-with-yellow-paint-line-EM2YAP.jpg-yellow-background-concept-body-mass-index-highlighting-importance-health-metrics-tracking-fitness-wellbeing_30478-9046.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: flex-end;  
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding-right: 50px; 
+}
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      text-align: left;
+      font-weight: bold;
+      color: #444;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #e8e3e3;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      background:rgb(95, 69, 242) ;
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BMI Calculator</h1>
+    <p>Enter your details to calculate your BMI</p>
+
+    <label for="age">Age</label>
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <label for="gender">Gender</label>
+    <select id="gender">
+      <option value="">Select gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="weight">Weight (kg)</label>
+    <input type="number" id="weight" placeholder="Enter weight in kg">
+
+    <label for="height">Height (cm)</label>
+    <input type="number" id="height" placeholder="Enter height in cm">
+
+    <button onclick="calculateBMI()">Calculate BMI</button>
+
+    <div class="result" id="result">Your BMI will appear here</div>
+  </div>
+
+  <script>
+    function calculateBMI() {
+      const age = document.getElementById("age").value;
+      const gender = document.getElementById("gender").value;
+      const weight = document.getElementById("weight").value;
+      const height = document.getElementById("height").value;
+
+      if (!age || !gender || !weight || !height) {
+        document.getElementById("result").innerText = "Please fill all fields.";
+        return;
+      }
+
+      const hMeters = height / 100;
+      const bmi = (weight / (hMeters * hMeters)).toFixed(1);
+
+      let category = "";
+      if (bmi < 18.5) category = "Underweight";
+      else if (bmi < 25) category = "Normal";
+      else if (bmi < 30) category = "Overweight";
+      else category = "Obese";
+
+      document.getElementById("result").innerText = `Age: ${age}, Gender : ${gender}\nYour BMI is ${bmi} (${category})`;
+    }
+  </script>
+</body>
+</html>
